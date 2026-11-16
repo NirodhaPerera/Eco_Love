@@ -17,9 +17,29 @@ export interface ReviewItem {
 }
 
 const reviewsData: ReviewItem[] = [
-  // --- LATEST REVIEWS (JULY - SEPTEMBER 2026) ---
+  // --- LATEST REVIEWS (JULY - OCTOBER 2026) ---
   {
     id: 1,
+    name: "Advait M",
+    country: "Traveler",
+    category: "Tours",
+    rating: 5,
+    text: "Super experience- Malik was very knowledgeable and answered all our questions. Would highly recommend",
+    date: "October 2026",
+    createdAt: "2026-10-31T10:00:00Z"
+  },
+  {
+    id: 2,
+    name: "Sally391",
+    country: "Melbourne, Australia",
+    category: "Tours",
+    rating: 5,
+    text: "Sudaa helped to make our family trip so special. He was such a wonderful driver, very thoughtful, patient with our many last minute requests, nothing was too difficult. He was also extremely knowledgeable and passionate about the country and the environment. We would highly recommend him!",
+    date: "October 2026",
+    createdAt: "2026-10-15T10:00:00Z"
+  },
+  {
+    id: 3,
     name: "Rebecca",
     country: "Australia",
     category: "Kitchen",
@@ -29,7 +49,7 @@ const reviewsData: ReviewItem[] = [
     createdAt: "2026-09-30T07:00:00Z"
   },
   {
-    id: 2,
+    id: 4,
     name: "Ellen",
     country: "United Kingdom",
     category: "Activities",
@@ -39,7 +59,7 @@ const reviewsData: ReviewItem[] = [
     createdAt: "2026-09-29T10:00:00Z"
   },
   {
-    id: 3,
+    id: 5,
     name: "Lauren",
     country: "United Kingdom",
     category: "Activities",
@@ -49,7 +69,7 @@ const reviewsData: ReviewItem[] = [
     createdAt: "2026-09-29T10:00:00Z"
   },
   {
-    id: 4,
+    id: 6,
     name: "Amy Mellersh",
     country: "Traveler",
     category: "Kitchen",
@@ -59,7 +79,7 @@ const reviewsData: ReviewItem[] = [
     createdAt: "2026-09-29T10:00:00Z"
   },
   {
-    id: 5,
+    id: 7,
     name: "Selina Poglonik",
     country: "Traveler",
     category: "Kitchen",
@@ -69,7 +89,7 @@ const reviewsData: ReviewItem[] = [
     createdAt: "2026-09-29T10:00:00Z"
   },
   {
-    id: 6,
+    id: 8,
     name: "Thelma R",
     country: "Australia",
     category: "Tours",
@@ -78,7 +98,7 @@ const reviewsData: ReviewItem[] = [
     date: "August 2026"
   },
   {
-    id: 7,
+    id: 9,
     name: "Debbie K",
     country: "United Kingdom",
     category: "Activities",
@@ -87,7 +107,7 @@ const reviewsData: ReviewItem[] = [
     date: "August 2026"
   },
   {
-    id: 8,
+    id: 10,
     name: "Amandine Contreras",
     country: "Traveler",
     category: "Kitchen",
@@ -96,7 +116,7 @@ const reviewsData: ReviewItem[] = [
     date: "July 2026"
   },
   {
-    id: 9,
+    id: 11,
     name: "Марина Илюхина",
     country: "Traveler",
     category: "Kitchen",
@@ -105,7 +125,7 @@ const reviewsData: ReviewItem[] = [
     date: "July 2026"
   },
   {
-    id: 10,
+    id: 12,
     name: "RoshK",
     country: "Melbourne, Australia",
     category: "Tours",
@@ -114,7 +134,7 @@ const reviewsData: ReviewItem[] = [
     date: "July 2026"
   },
   {
-    id: 11,
+    id: 13,
     name: "Pau M",
     country: "Spain",
     category: "Activities",
@@ -123,7 +143,7 @@ const reviewsData: ReviewItem[] = [
     date: "July 2026"
   },
   {
-    id: 12,
+    id: 14,
     name: "Eli S",
     country: "United Kingdom",
     category: "Tours",
@@ -134,7 +154,7 @@ const reviewsData: ReviewItem[] = [
 
   // --- 2026 REVIEWS ---
   {
-    id: 13,
+    id: 15,
     name: "GetYourGuide traveler",
     country: "United Kingdom",
     category: "Kitchen",
@@ -143,7 +163,7 @@ const reviewsData: ReviewItem[] = [
     date: "April 2026"
   },
   {
-    id: 14,
+    id: 16,
     name: "Mitch",
     country: "Australia",
     category: "Kitchen",
@@ -152,7 +172,7 @@ const reviewsData: ReviewItem[] = [
     date: "April 2026"
   },
   {
-    id: 15,
+    id: 17,
     name: "Belinda",
     country: "Sydney, Australia",
     category: "Tours",
@@ -161,7 +181,7 @@ const reviewsData: ReviewItem[] = [
     date: "March 2026"
   },
   {
-    id: 16,
+    id: 18,
     name: "sevvi",
     country: "United Kingdom",
     category: "Tours",
@@ -170,7 +190,7 @@ const reviewsData: ReviewItem[] = [
     date: "March 2026"
   },
   {
-    id: 17,
+    id: 19,
     name: "Christina R",
     country: "Hamburg, Germany",
     category: "Kitchen",
@@ -179,7 +199,7 @@ const reviewsData: ReviewItem[] = [
     date: "March 2026"
   },
   {
-    id: 18,
+    id: 20,
     name: "Julie H",
     country: "United Kingdom",
     category: "Tours",
@@ -188,7 +208,7 @@ const reviewsData: ReviewItem[] = [
     date: "February 2026"
   },
   {
-    id: 19,
+    id: 21,
     name: "Ruth C",
     country: "Udaipur, India",
     category: "Kitchen",
@@ -197,7 +217,7 @@ const reviewsData: ReviewItem[] = [
     date: "February 2026"
   },
   {
-    id: 20,
+    id: 22,
     name: "Jeremy",
     country: "United Kingdom",
     category: "Kitchen",
@@ -206,7 +226,7 @@ const reviewsData: ReviewItem[] = [
     date: "February 2026"
   },
   {
-    id: 21,
+    id: 23,
     name: "Jacqueline Taylor",
     country: "United Kingdom",
     category: "Kitchen",
@@ -215,7 +235,7 @@ const reviewsData: ReviewItem[] = [
     date: "February 2026"
   },
   {
-    id: 22,
+    id: 24,
     name: "Thomas Dres Nielsen",
     country: "Odense, Denmark",
     category: "Tours",
@@ -224,7 +244,7 @@ const reviewsData: ReviewItem[] = [
     date: "January 2026"
   },
   {
-    id: 23,
+    id: 25,
     name: "Svenja K",
     country: "Germany",
     category: "Tours",
@@ -233,7 +253,7 @@ const reviewsData: ReviewItem[] = [
     date: "January 2026"
   },
   {
-    id: 24,
+    id: 26,
     name: "Bianca A",
     country: "Australia",
     category: "Kitchen",
@@ -242,7 +262,7 @@ const reviewsData: ReviewItem[] = [
     date: "January 2026"
   },
   {
-    id: 25,
+    id: 27,
     name: "Friederike",
     country: "Germany",
     category: "Lodge",
@@ -253,7 +273,7 @@ const reviewsData: ReviewItem[] = [
 
   // --- 2025 REVIEWS ---
   {
-    id: 26,
+    id: 28,
     name: "Maps26321823710",
     country: "Bolanos de Calatrava, Spain",
     category: "Tours",
@@ -262,7 +282,7 @@ const reviewsData: ReviewItem[] = [
     date: "December 2025"
   },
   {
-    id: 27,
+    id: 29,
     name: "Grace Martin",
     country: "United Kingdom",
     category: "Activities",
@@ -271,7 +291,7 @@ const reviewsData: ReviewItem[] = [
     date: "December 2025"
   },
   {
-    id: 28,
+    id: 30,
     name: "GetYourGuide traveler",
     country: "Germany",
     category: "Kitchen",
@@ -280,7 +300,7 @@ const reviewsData: ReviewItem[] = [
     date: "December 2025"
   },
   {
-    id: 29,
+    id: 31,
     name: "Klemens",
     country: "Germany",
     category: "Lodge",
@@ -289,7 +309,7 @@ const reviewsData: ReviewItem[] = [
     date: "December 2025"
   },
   {
-    id: 30,
+    id: 32,
     name: "Carlo S",
     country: "Italy",
     category: "Tours",
@@ -298,7 +318,7 @@ const reviewsData: ReviewItem[] = [
     date: "November 2025"
   },
   {
-    id: 31,
+    id: 33,
     name: "Nithya",
     country: "Australia",
     category: "Kitchen",
@@ -307,7 +327,7 @@ const reviewsData: ReviewItem[] = [
     date: "November 2025"
   },
   {
-    id: 32,
+    id: 34,
     name: "Seaside20605213969",
     country: "Australia",
     category: "Tours",
@@ -316,7 +336,7 @@ const reviewsData: ReviewItem[] = [
     date: "October 2025"
   },
   {
-    id: 33,
+    id: 35,
     name: "Smawds81",
     country: "Australia",
     category: "Tours",
@@ -325,7 +345,7 @@ const reviewsData: ReviewItem[] = [
     date: "September 2025"
   },
   {
-    id: 34,
+    id: 36,
     name: "Ràimon S",
     country: "Spain",
     category: "Activities",
@@ -334,7 +354,7 @@ const reviewsData: ReviewItem[] = [
     date: "August 2025"
   },
   {
-    id: 35,
+    id: 37,
     name: "J S",
     country: "USA",
     category: "Tours",
@@ -343,7 +363,7 @@ const reviewsData: ReviewItem[] = [
     date: "August 2025"
   },
   {
-    id: 36,
+    id: 38,
     name: "Nelle",
     country: "Australia",
     category: "Lodge",
@@ -352,7 +372,7 @@ const reviewsData: ReviewItem[] = [
     date: "July 2025"
   },
   {
-    id: 37,
+    id: 39,
     name: "Jip",
     country: "Netherlands",
     category: "Lodge",
@@ -361,7 +381,7 @@ const reviewsData: ReviewItem[] = [
     date: "February 2025"
   },
   {
-    id: 38,
+    id: 40,
     name: "Martyn",
     country: "United Kingdom",
     category: "Lodge",
