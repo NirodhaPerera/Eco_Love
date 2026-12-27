@@ -1,4 +1,6 @@
 import React, { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 import { User, Mail, MessageSquare, Calendar, Clock, Leaf, Users, CheckCircle, ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
@@ -16,6 +18,20 @@ interface FormState {
   message: string;
 }
 
+const blockedDates = [
+  "2027-01-01",
+  "2027-01-02",
+  "2027-01-03",
+  "2027-01-04",
+];
+
+const toDate = (ymd: string) => (ymd ? new Date(`${ymd}T00:00:00`) : null);
+
+const toYmd = (d: Date | null) =>
+  d
+    ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+    : "";
+
 const initialFormState: FormState = {
   title: "",
   name: "",
@@ -28,13 +44,48 @@ const initialFormState: FormState = {
   message: "",
 };
 
+const getValidationError = (form: FormState): string | null => {
+  if (!form.title.trim()) return "Please select a title.";
+  if (!form.name.trim()) return "Please enter your full name.";
+  if (!form.whatsapp.trim()) return "Please enter your WhatsApp number.";
+  if (!form.email.trim()) return "Please enter your email address.";
+  if (!form.noOfPacks || form.noOfPacks < 1) return "Please select at least 1 guest.";
+  if (!form.date.trim()) return "Please select a date for your session.";
+  if (blockedDates.includes(form.date)) {
+    return "Bookings are unavailable on Jan 1–4, 2027. Please choose another date.";
+  }
+  if (!form.time.trim()) return "Please select a time slot.";
+  if (!form.diet.trim()) return "Please select a dietary preference.";
+  return null;
+};
+
+const buildWhatsappUrl = (form: FormState, amount: number) => {
+  const whatsappMessage = encodeURIComponent(
+    `Hi Eco Love! \n\n` +
+      `*Culinary Experience Inquiry: Eco Love Kitchen*\n\n` +
+      `I would like to request a traditional cookery session with the following details:\n\n` +
+      `• *Guest:* ${form.title} ${form.name}\n` +
+      `• *Email:* ${form.email}\n` +
+      `• *WhatsApp:* ${form.whatsapp}\n` +
+      `• *Date:* ${form.date}\n` +
+      `• *Time:* ${form.time}\n` +
+      `• *Participants:* ${form.noOfPacks} Guest(s)\n` +
+      `• *Dietary Preference:* ${form.diet}\n` +
+      `• *Special Notes:* ${form.message.trim() || "None"}\n` +
+      `• *Estimated Total:* $${amount}\n\n` +
+      `Could you please confirm the availability for this session? We look forward to learning with you.`
+  );
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+};
+
 const BookingForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(initialFormState);
   const [amount, setAmount] = useState(25);
 
   useEffect(() => {
-    // Standard $25 per person pricing
     setAmount(form.noOfPacks * 25);
   }, [form.noOfPacks]);
 
@@ -42,6 +93,7 @@ const BookingForm: React.FC = () => {
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    setErrorMsg(null);
     setForm((prev) => ({
       ...prev,
       [name]: name === "noOfPacks" ? Number(value) : value,
@@ -51,49 +103,65 @@ const BookingForm: React.FC = () => {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // INTEGRATION: Sending details to ecolovetours@gmail.com via Formspree
+    const validationError = getValidationError(form);
+    if (validationError) {
+      setErrorMsg(validationError);
+      return;
+    }
+
+    setSubmitting(true);
+    setErrorMsg(null);
+
+    // Reserve a tab synchronously so post-await WhatsApp redirect isn't blocked
+    const waWindow = window.open("", "_blank", "noopener,noreferrer");
+    const waUrl = buildWhatsappUrl(form, amount);
+
     try {
       const response = await fetch("https://formspree.io/f/mnnvppkq", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            ...form,
-            totalAmount: `$${amount}` // Adding the calculated total to the email report
+          ...form,
+          message: form.message.trim() || "None",
+          totalAmount: `$${amount}`,
         }),
       });
 
       if (response.ok) {
         setSubmitted(true);
+        if (waWindow) {
+          waWindow.location.href = waUrl;
+        } else {
+          window.location.href = waUrl;
+        }
       } else {
-        alert("Failed to send booking email. Please try again.");
+        waWindow?.close();
+        setErrorMsg("Failed to send booking email. Please try again.");
       }
-    } catch (error) {
-      alert("An error occurred. Please check your connection.");
+    } catch {
+      waWindow?.close();
+      setErrorMsg("An error occurred. Please check your connection.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const whatsappMessage = encodeURIComponent(
-    `Hi Eco Love! \n\n` +
-    `*Culinary Experience Inquiry: Eco Love Kitchen*\n\n` +
-    `I would like to request a traditional cookery session with the following details:\n\n` +
-    `• *Guest:* ${form.title} ${form.name}\n` +
-    `• *Date:* ${form.date}\n` +
-    `• *Time:* ${form.time}\n` +
-    `• *Participants:* ${form.noOfPacks} Guest(s)\n` +
-    `• *Dietary Preference:* ${form.diet}\n` +
-    `• *Estimated Total:* $${amount}\n\n` +
-    `Could you please confirm the availability for this session? We look forward to learning with you.`
-  );
+  const whatsappUrl = buildWhatsappUrl(form, amount);
 
   return (
     <div className="w-full max-w-4xl mx-auto bg-white rounded-3xl shadow-[0_30px_80px_rgba(0,0,0,0.05)] p-8 md:p-16">
       {!submitted ? (
         <form onSubmit={handleSubmit} className="space-y-12">
-          {/* Section Header */}
           <div className="text-center">
             <span className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-800 block mb-4">Reservation</span>
             <h2 className="text-4xl font-serif italic text-slate-900">Secure Your Session</h2>
           </div>
+
+          {errorMsg && (
+            <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700">
+              {errorMsg}
+            </div>
+          )}
 
           <div className="space-y-10">
             {/* Row 1: Title & Name */}
@@ -147,11 +215,12 @@ const BookingForm: React.FC = () => {
                 />
               </div>
               <div className="relative group">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Email Address (Optional)</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Email Address</label>
                 <Mail className="absolute right-0 top-10 text-slate-200 group-focus-within:text-emerald-800 transition-colors" size={16} />
                 <input
                   name="email"
                   type="email"
+                  required
                   value={form.email}
                   onChange={handleChange}
                   className="w-full bg-transparent border-b border-slate-200 py-3 focus:outline-none focus:border-emerald-800 transition-colors text-sm"
@@ -177,14 +246,19 @@ const BookingForm: React.FC = () => {
               </div>
               <div className="relative">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Date</label>
-                <Calendar className="absolute right-0 top-10 text-slate-200" size={14} />
-                <input
-                  name="date"
-                  type="date"
+                <Calendar className="absolute right-0 top-10 text-slate-200 pointer-events-none" size={14} />
+                <DatePicker
+                  selected={toDate(form.date)}
+                  onChange={(d: Date | null) => {
+                    setErrorMsg(null);
+                    setForm((prev) => ({ ...prev, date: toYmd(d) }));
+                  }}
+                  minDate={new Date()}
+                  excludeDates={blockedDates.map((d: string) => new Date(`${d}T00:00:00`))}
+                  placeholderText="Select date"
                   required
-                  value={form.date}
-                  onChange={handleChange}
-                  className="w-full bg-transparent border-b border-slate-200 py-3 focus:outline-none focus:border-emerald-800 transition-colors text-sm"
+                  wrapperClassName="w-full"
+                  className="w-full bg-transparent border-b border-slate-200 py-3 pr-6 focus:outline-none focus:border-emerald-800 transition-colors text-sm cursor-pointer text-slate-800"
                 />
               </div>
               <div className="relative">
@@ -222,9 +296,9 @@ const BookingForm: React.FC = () => {
               </div>
             </div>
 
-            {/* Row 4: Message */}
+            {/* Row 4: Message (Optional) */}
             <div className="relative group">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Special Notes</label>
+              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Special Notes (Optional)</label>
               <MessageSquare className="absolute right-0 top-10 text-slate-200" size={16} />
               <textarea
                 name="message"
@@ -237,7 +311,6 @@ const BookingForm: React.FC = () => {
             </div>
           </div>
 
-          {/* Footer: Amount & Submit */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-8 border-t border-slate-50">
             <div className="text-center md:text-left">
               <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Total All-Inclusive</p>
@@ -245,9 +318,10 @@ const BookingForm: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="group flex items-center gap-4 bg-emerald-950 text-white font-black uppercase tracking-[0.3em] text-[10px] py-4 px-10 rounded-full transition-all hover:bg-emerald-800 shadow-xl active:scale-95"
+              disabled={submitting}
+              className="group flex items-center gap-4 bg-emerald-950 text-white font-black uppercase tracking-[0.3em] text-[10px] py-4 px-10 rounded-full transition-all hover:bg-emerald-800 shadow-xl active:scale-95 disabled:opacity-50"
             >
-              <span>Confirm Booking</span>
+              <span>{submitting ? "Sending..." : "Confirm Booking"}</span>
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
@@ -256,23 +330,23 @@ const BookingForm: React.FC = () => {
         <div className="text-center py-12 space-y-8 animate-fade-in">
           <div className="flex justify-center">
             <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
-               <CheckCircle size={40} />
+              <CheckCircle size={40} />
             </div>
           </div>
           <div className="space-y-4">
             <h3 className="text-3xl font-serif italic text-slate-900">Thank you, {form.name}</h3>
             <p className="text-slate-500 text-sm max-w-sm mx-auto leading-relaxed">
-              We have received your reservation. For faster confirmation, please reach out to us on WhatsApp.
+              Your email reservation has been sent and WhatsApp should have opened with your details.
             </p>
           </div>
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 bg-[#25D366] text-white px-8 py-3.5 rounded-full font-black uppercase tracking-widest text-[9px] shadow-md hover:shadow-xl transition-all"
           >
             <FaWhatsapp size={16} />
-            Verify via WhatsApp
+            Open WhatsApp Again
           </a>
         </div>
       )}

@@ -79,6 +79,12 @@ const experiences = [
     slug: "cookery-session",
     pricePerPerson: 7000,
     timeSlots: ["10:30 AM", "04:30 PM"],
+    blockedDates: [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04"
+  ],
     description: "Immerse yourself in the vibrant world of Sri Lankan cuisine with a traditional cooking class in Galle. Learn to prepare mouthwatering dishes and enjoy an unforgettable day with a lovely local family.",
     images: cookeryImages,
     overview: {
@@ -888,6 +894,9 @@ const BookingCard: React.FC<BookingCardProps> = ({
                 selected={date} 
                 onChange={(d) => setDate(d)} 
                 minDate={new Date()} 
+                excludeDates={(experience?.blockedDates || []).map(
+                  (d: string) => new Date(`${d}T00:00:00`)
+                )}
                 className="w-full bg-slate-50 border-0 rounded-xl py-3 px-4 text-xs sm:text-sm cursor-pointer text-slate-800" 
               />
             </div>
